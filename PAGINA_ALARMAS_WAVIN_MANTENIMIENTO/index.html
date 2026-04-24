@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Andon-Mantenimiento</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <div id="app">
+        
+        <div class="toast-emergencia" v-if="alarmaIntrusivaActiva">
+            <div class="toast-header"> ALERTA CRÍTICA: {{ datosAlarmaIntrusiva.equipo }}</div>
+            <div class="toast-body">
+                <p>{{ datosAlarmaIntrusiva.falla }}</p>
+                <div class="toast-botones">
+                    <button class="btn-toast-cerrar" @click="reconocerAlarmaIntrusiva">Entendido</button>
+                    <button class="btn-toast-silenciar" @click="silenciarAlarma(datosAlarmaIntrusiva.equipo, 5)">Silenciar 5 min</button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="navbar-scada">
+            <div class="brand-logo">⚙️ KINETIC SCADA</div>
+            <div class="nav-botones">
+                <button :class="{ 'btn-activo': paginaActual === 'silos' }" @click="cambiarPagina('silos')">Silos de Producción</button>
+                <button :class="{ 'btn-activo': paginaActual === 'bombas' }" @click="cambiarPagina('bombas')">Red de Bombas</button>
+                <button :class="{ 'btn-activo': paginaActual === 'auxiliares' }" @click="cambiarPagina('auxiliares')">Equipos Auxiliares</button>
+                <button :class="{ 'btn-activo': paginaActual === 'notificaciones' }" @click="cambiarPagina('notificaciones')">
+                    Centro de Diagnóstico <span class="badge-alerta" v-if="notificaciones.length > 0">{{ notificaciones.length }}</span>
+                </button>
+            </div>
+            <div class="reloj-sistema">{{ horaActualSistema }}</div>
+        </nav>
+
+        <div v-show="paginaActual === 'silos'" class="pagina-vista">
+            <h2 class="titulo-seccion">Monitor de Estado de Nodos (Peso y Presión)</h2>
+            <div class="carrusel-tarjetas">
+                <div class="card-moderna" v-for="(datosSensor, idDelSensor) in miJsonMaestro" :key="idDelSensor" :style="{ borderLeftColor: analizarEstado(idDelSensor, datosSensor.valorActual).color }">
+                    <div class="card-top">
+                        <span class="icono-alerta" :style="{ color: analizarEstado(idDelSensor, datosSensor.valorActual).color }">{{ analizarEstado(idDelSensor, datosSensor.valorActual).icono }}</span>
+                        <span class="titulo-card">{{ datosSensor.nombre }}</span>
+                    </div>
+                    <div class="card-middle">
+                        <span class="numero-gigante" :style="{ color: analizarEstado(idDelSensor, datosSensor.valorActual).color }">{{ datosSensor.valorActual }}</span>
+                        <span class="unidad-medida">Kg</span>
+                    </div>
+                    <div class="card-bottom">
+                        <span class="texto-estado" :style="{ color: analizarEstado(idDelSensor, datosSensor.valorActual).color }">{{ analizarEstado(idDelSensor, datosSensor.valorActual).texto }}</span>
+                    </div>
+                    <hr class="divisor-nodos">
+                    <div class="seccion-presion">
+                        <span class="titulo-presion">Presión Interna</span>
+                        <div class="contenedor-gauge">
+                            <svg viewBox="0 0 100 55" class="svg-gauge">
+                                <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+                                <path d="M 10 50 A 40 40 0 0 1 90 50" fill="none" :stroke="analizarPresion(datosSensor.presion).color" stroke-width="10" stroke-linecap="round" stroke-dasharray="125.6" :stroke-dashoffset="125.6 - (125.6 * calcularPorcentajePresion(datosSensor.presion) / 100)" class="gauge-valor" />
+                            </svg>
+                            <div class="texto-gauge" :style="{ color: analizarPresion(datosSensor.presion).color }">{{ datosSensor.presion }} <span class="unidad-psi">PSI</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-inferior">
+                <div class="seccion-grafica" style="flex: 1;">
+                    <h3 class="titulo-seccion">Tendencia Histórica de Peso</h3>
+                    <div class="contenedor-canvas"><canvas id="graficaSilos"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <div v-show="paginaActual === 'bombas'" class="pagina-vista">
+            <h2 class="titulo-seccion">Estaciones de Bombeo de Fluidos</h2>
+            <div class="grid-bombas">
+                <div class="card-bomba" v-for="(bomba, idBomba) in auxBombas" :key="idBomba" :class="{'bomba-alarma': bomba.enFalla}">
+                    <div class="bomba-header">
+                        <span class="titulo-bomba">💧 Bomba {{ idBomba }}</span>
+                        <div class="motor-icono" :class="bomba.enFalla ? 'motor-detenido' : 'motor-girando'">⚙️</div>
+                    </div>
+                    <div class="bomba-body">
+                        <div class="falla-item" v-for="(estadoFalla, nombreFalla) in bomba.fallas" :key="nombreFalla">
+                            <div class="led-indicador" :class="estadoFalla === 1 ? 'led-falla' : 'led-ok'"></div>
+                            <span>{{ nombreFalla }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div v-if="Object.keys(auxBombas).length === 0" style="color:#64748b; font-style: italic;">Esperando datos de Bombas desde Node-RED...</div>
+            </div>
+        </div>
+
+        <div v-show="paginaActual === 'auxiliares'" class="pagina-vista">
+            <h2 class="titulo-seccion">Sensores Analógicos (Valores Continuos)</h2>
+            <div class="carrusel-tarjetas">
+                <div class="card-analogica" v-for="(dato, idSeñal) in auxAnalogicos" :key="idSeñal">
+                    <div class="analog-titulo">{{ dato.nombre }} ({{ idSeñal }})</div>
+                    <div class="analog-valor">{{ dato.valorActual }}</div>
+                </div>
+                <div v-if="Object.keys(auxAnalogicos).length === 0" style="color:#64748b; font-style: italic;">Esperando datos analógicos...</div>
+            </div>
+
+            <h2 class="titulo-seccion" style="margin-top: 30px;">Señales Digitales Discretas (OK / Falla)</h2>
+            <div class="grid-auxiliares-digitales">
+                <div class="card-digital-aux" v-for="(dato, idSeñal) in auxDigitales" :key="idSeñal" :class="{'card-aux-falla': dato.estado}">
+                    <div class="led-indicador" :class="dato.estado ? 'led-falla' : 'led-ok'"></div>
+                    <div class="aux-info">
+                        <div class="aux-tag">{{ idSeñal }}</div>
+                        <div class="aux-nombre">{{ dato.nombre }}</div>
+                    </div>
+                </div>
+                <div v-if="Object.keys(auxDigitales).length === 0" style="color:#64748b; font-style: italic;">Esperando señales digitales...</div>
+            </div>
+        </div>
+
+        <div v-show="paginaActual === 'notificaciones'" class="pagina-vista">
+            <div class="header-notificaciones">
+                <h2 class="titulo-seccion" style="margin: 0;">Centro de Diagnóstico General</h2>
+                <button class="btn-limpiar" @click="limpiarTodasAlarmas">✅ Reconocer Todas las Alarmas</button>
+            </div>
+            <div class="grid-kpis-alarmas">
+                <div class="kpi-card"><h3>Total Activas</h3><div class="kpi-valor" style="color: #eab308;">{{ notificaciones.length }}</div></div>
+                <div class="kpi-card" style="border-top: 4px solid #ef4444;"><h3>Emergencias Críticas</h3><div class="kpi-valor" style="color: #ef4444;">{{ contadorCriticas }}</div></div>
+                <div class="kpi-card" style="border-top: 4px solid #38bdf8;"><h3>Equipos Silenciados</h3><div class="kpi-valor" style="color: #38bdf8;">{{ Object.keys(equiposSilenciados).length }}</div></div>
+            </div>
+            <div class="tabla-alarmas-container">
+                <table class="tabla-scada">
+                    <thead><tr><th>HORA</th><th>TIPO</th><th>EQUIPO / NODO</th><th>DESCRIPCIÓN DE LA FALLA</th><th>ACCIÓN</th></tr></thead>
+                    <tbody>
+                        <tr v-for="alerta in notificaciones" :key="alerta.id" :class="{'fila-critica': alerta.esCritica}">
+                            <td class="col-hora">{{ alerta.hora }}</td>
+                            <td><span class="badge-tipo" :class="alerta.esCritica ? 'badge-rojo' : 'badge-amarillo'">{{ alerta.esCritica ? 'CRÍTICO' : 'ADVERTENCIA' }}</span></td>
+                            <td class="col-equipo"><strong>{{ alerta.nombre }}</strong></td>
+                            <td>{{ alerta.texto }}</td>
+                            <td><button class="btn-cerrar-fila" @click="cerrarNotificacion(alerta.id)">X</button></td>
+                        </tr>
+                        <tr v-if="notificaciones.length === 0"><td colspan="5" class="sin-alertas-tabla">✅ No hay anomalías detectadas.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="./vue.js"></script>
+    <script src="./chart.js"></script> 
+    <script src="../uibuilder/uibuilder.iife.min.js"></script> 
+    <script src="./index.js"></script>
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAVIN - IA Training System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================
+           🎨 ESTILO CYBER-INDUSTRIAL / HIGH-TECH
+           ========================================== */
+        :root {
+            --bg-base: #030A14;
+            --panel-bg: rgba(10, 18, 35, 0.7);
+            --panel-border: rgba(0, 229, 255, 0.2);
+            --cyan: #00E5FF;
+            --cyan-glow: rgba(0, 229, 255, 0.5);
+            --success: #00FF66;
+            --error: #FF0055;
+            --text-main: #E2E8F0;
+            --text-muted: #82A0B6;
+            --font-ui: 'Rajdhani', sans-serif;
+            --font-code: 'Share Tech Mono', monospace;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-ui);
+            margin: 0; padding: 20px;
+            display: flex; justify-content: center;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.1) 0%, transparent 50%),
+                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 30px 30px, 30px 30px;
+            min-height: 100vh;
+        }
+        
+        .main-container { width: 100%; max-width: 1000px; z-index: 1; }
+
+        .glass-panel {
+            background: var(--panel-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px; padding: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(0, 229, 255, 0.05);
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Decoración de esquinas tecnológicas */
+        .glass-panel::before { content: ''; position: absolute; top: 0; left: 0; width: 30px; height: 30px; border-top: 2px solid var(--cyan); border-left: 2px solid var(--cyan); border-top-left-radius: 16px; }
+        .glass-panel::after { content: ''; position: absolute; bottom: 0; right: 0; width: 30px; height: 30px; border-bottom: 2px solid var(--cyan); border-right: 2px solid var(--cyan); border-bottom-right-radius: 16px; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- NÚCLEO DE IA (AVATAR TECNOLÓGICO) --- */
+        .content-split { display: flex; gap: 40px; }
+        @media (max-width: 768px) { .content-split { flex-direction: column; } }
+
+        .ai-section {
+            flex: 1; display: flex; flex-direction: column;
+            align-items: center; text-align: center;
+        }
+
+        .ai-core-container {
+            position: relative; width: 160px; height: 160px;
+            margin-bottom: 20px;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* Anillos giratorios */
+        .ring { position: absolute; border-radius: 50%; transition: all 0.5s ease; }
+        .ring-outer { width: 100%; height: 100%; border: 2px dashed var(--cyan); opacity: 0.5; animation: spin 15s linear infinite; }
+        .ring-middle { width: 80%; height: 80%; border: 2px solid transparent; border-top: 3px solid var(--cyan); border-bottom: 3px solid var(--cyan); opacity: 0.8; animation: spin-rev 8s linear infinite; }
+        .ring-inner { width: 60%; height: 60%; border: 1px dotted var(--cyan); animation: spin 5s linear infinite; }
+        
+        /* El núcleo brillante */
+        .core-orb {
+            width: 40%; height: 40%; border-radius: 50%;
+            background: radial-gradient(circle, #FFF 0%, var(--cyan) 40%, transparent 80%);
+            box-shadow: 0 0 30px var(--cyan);
+            transition: all 0.3s ease;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes spin-rev { 100% { transform: rotate(-360deg); } }
+        
+        /* Animación cuando "habla" */
+        .talking .core-orb { animation: pulseCore 0.15s infinite alternate; }
+        .talking .ring-middle { animation: spin-rev 2s linear infinite; } /* Gira más rápido */
+        @keyframes pulseCore {
+            0% { transform: scale(0.9); box-shadow: 0 0 20px var(--cyan); filter: brightness(1); }
+            100% { transform: scale(1.3); box-shadow: 0 0 50px var(--cyan); filter: brightness(1.5); }
+        }
+
+        /* Estilos HUD / Terminal */
+        .hud-bubble {
+            background: rgba(0, 20, 30, 0.6);
+            border: 1px solid var(--panel-border);
+            border-left: 4px solid var(--cyan);
+            padding: 20px; color: var(--cyan);
+            font-family: var(--font-code); font-size: 15px;
+            text-align: left; width: 100%; box-sizing: border-box;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        .sys-label { font-size: 11px; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 5px; display: block; }
+
+        /* --- ZONA DE PREGUNTAS --- */
+        .question-section { flex: 2; }
+        
+        .sub-title { color: var(--cyan); font-family: var(--font-code); font-size: 13px; letter-spacing: 2px; margin-bottom: 10px; display: inline-block; padding: 4px 10px; background: rgba(0, 229, 255, 0.1); border-radius: 4px; }
+        h2 { color: #FFF; margin-top: 0; font-size: 28px; font-weight: 600; letter-spacing: 1px; }
+        .question-text { font-size: 18px; margin-bottom: 30px; color: var(--text-main); line-height: 1.6; }
+
+        /* Opciones Interactivas */
+        .opciones-grid { display: flex; flex-direction: column; gap: 15px; }
+        
+        .opcion-label {
+            display: flex; align-items: center;
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255,255,255,0.1);
+            padding: 16px 20px; border-radius: 8px;
+            cursor: pointer; transition: all 0.2s ease;
+            font-size: 17px; font-weight: 500;
+        }
+        .opcion-label:hover { border-color: var(--cyan); background: rgba(0, 229, 255, 0.05); transform: translateX(5px); box-shadow: -5px 0 15px rgba(0, 229, 255, 0.1); }
+        .opcion-label input { margin-right: 15px; transform: scale(1.3); accent-color: var(--cyan); }
+        
+        /* Estados Correcto/Incorrecto */
+        .opcion-label.correcta { border-color: var(--success); background: rgba(0, 255, 102, 0.1); color: var(--success); box-shadow: 0 0 20px rgba(0, 255, 102, 0.15); }
+        .opcion-label.incorrecta { border-color: var(--error); background: rgba(255, 0, 85, 0.1); color: var(--error); }
+
+        /* Botones Neón */
+        .btn {
+            background: transparent; color: var(--cyan);
+            border: 1px solid var(--cyan); padding: 16px 32px;
+            border-radius: 4px; font-weight: 600; font-size: 16px; font-family: var(--font-code);
+            cursor: pointer; width: 100%; transition: all 0.3s; margin-top: 25px;
+            text-transform: uppercase; letter-spacing: 2px;
+            box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.1), 0 0 10px rgba(0, 229, 255, 0.1);
+        }
+        .btn:hover { background: var(--cyan); color: #000; box-shadow: 0 0 20px var(--cyan); }
+        .btn:disabled { border-color: #333; color: #555; background: transparent; cursor: not-allowed; box-shadow: none; }
+        
+        .btn-solid { background: var(--cyan); color: #000; }
+        .btn-solid:hover { background: #FFF; color: #000; box-shadow: 0 0 25px #FFF; border-color: #FFF; }
+
+        /* Inputs Modernos */
+        input[type="text"], input[type="email"], input[type="tel"] {
+            width: 100%; padding: 15px; margin: 8px 0 24px;
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 4px;
+            box-sizing: border-box; font-size: 16px; background: rgba(0,0,0,0.5); color: #FFF;
+            font-family: var(--font-code); transition: all 0.3s;
+        }
+        input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 15px rgba(0, 229, 255, 0.3); }
+        label { font-family: var(--font-code); color: var(--cyan); font-size: 14px; letter-spacing: 1px; }
+
+        .header-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 30px;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div id="pantalla-registro" class="glass-panel" style="max-width: 600px; margin: 0 auto;">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <div class="ai-core-container" style="width: 80px; height: 80px; margin: 0 auto 15px;">
+                    <div class="ring ring-outer"></div>
+                    <div class="ring ring-middle"></div>
+                    <div class="core-orb"></div>
+                </div>
+                <h1 style="color: #FFF; font-size: 32px; margin: 0 0 5px; text-transform: uppercase;">WAVIN SYS_EVAL</h1>
+                <p style="color: var(--cyan); font-family: var(--font-code); margin: 0;">MANTENIMIENTO AUTÓNOMO V2.0</p>
+            </div>
+            
+            <label>ID_OPERADOR [NOMBRE]</label>
+            <input type="text" id="reg-nombre" placeholder="Ingresar datos...">
+            
+            <label>CONTACTO [EMAIL]</label>
+            <input type="email" id="reg-correo" placeholder="Ingresar correo...">
+            
+            <label>COM_LINK [TELÉFONO]</label>
+            <input type="tel" id="reg-telefono" placeholder="Ingresar número...">
+            
+            <button class="btn btn-solid" onclick="iniciarEvaluacion()">INICIALIZAR PROTOCOLO</button>
+            <p id="error-registro" style="color: var(--error); display: none; text-align: center; font-family: var(--font-code); margin-top: 15px;">[ERROR]: DATOS INCOMPLETOS.</p>
+        </div>
+
+        <div id="pantalla-evaluacion" class="hidden">
+            
+            <div class="glass-panel" style="padding: 20px 40px; margin-bottom: 20px;">
+                <div class="header-bar" style="border:none; padding:0; margin:0;">
+                    <div>
+                        <h3 style="margin:0; font-size:20px; letter-spacing: 2px;">WAVIN_OS</h3>
+                        <div style="font-family: var(--font-code); color: var(--text-muted); margin-top: 4px;" id="info-operador">USER: -- | TRY: 1</div>
+                    </div>
+                    <div style="text-align: right;">
+                        <h2 style="margin:0; color:var(--cyan); font-family: var(--font-code);" id="info-puntaje">000</h2>
+                        <div style="font-family: var(--font-code); color: var(--text-muted); margin-top: 4px;" id="info-pregunta">SEC: 1/10</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel" id="tarjeta-pregunta">
+                <div class="content-split">
+                    <div class="ai-section">
+                        <div class="ai-core-container" id="ai-core">
+                            <div class="ring ring-outer" id="r-out"></div>
+                            <div class="ring ring-middle" id="r-mid"></div>
+                            <div class="ring ring-inner" id="r-in"></div>
+                            <div class="core-orb" id="c-orb"></div>
+                        </div>
+
+                        <div class="hud-bubble">
+                            <span class="sys-label">SYS.TUTOR.AI // STATUS: ONLINE</span>
+                            <span id="avatar-text">Analizando escenario de planta... Esperando input del usuario.</span>
+                        </div>
+                    </div>
+
+                    <div class="question-section">
+                        <div id="pregunta-sub" class="sub-title">MÓDULO</div>
+                        <h2 id="pregunta-titulo">Título</h2>
+                        <p id="pregunta-texto" class="question-text"></p>
+
+                        <div id="opciones-container" class="opciones-grid"></div>
+
+                        <button id="btn-confirmar" class="btn" onclick="confirmarRespuesta()">EJECUTAR ACCIÓN</button>
+                        <button id="btn-siguiente" class="btn btn-solid hidden" onclick="siguientePregunta()">SIGUIENTE SECUENCIA >></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pantalla-resultados" class="glass-panel hidden" style="text-align: center; padding: 60px 40px;">
+            <div class="ai-core-container" style="width: 100px; height: 100px; margin: 0 auto 30px;">
+                <div class="ring ring-outer" id="res-rout"></div>
+                <div class="ring ring-middle" id="res-rmid"></div>
+                <div class="core-orb" id="res-corb"></div>
+            </div>
+            
+            <h1 style="font-size: 36px; margin-bottom: 10px; text-transform: uppercase;">Análisis Completado</h1>
+            <p style="font-family: var(--font-code); color: var(--text-muted); font-size:16px;">USER: <span id="res-operador" style="color:var(--cyan);"></span> | INTENTO: <span id="res-intento"></span></p>
+            
+            <div id="res-score" style="font-size: 120px; font-weight:700; margin: 10px 0 20px; font-family: var(--font-code); line-height: 1; text-shadow: 0 0 30px currentColor;">000</div>
+            
+            <p id="res-mensaje" style="font-size: 20px; font-weight: 600; padding: 20px; background: rgba(0,0,0,0.3); border-radius:8px; border-left: 4px solid currentColor; margin-bottom: 40px;"></p>
+            
+            <div style="display: flex; gap: 20px; max-width: 600px; margin: 0 auto;">
+                <button onclick="guardarDatosEnSheets()" id="btn-guardar" class="btn btn-solid" style="margin-top:0;">[ GUARDAR_DATOS ]</button>
+                <button onclick="reintentar()" id="btn-reintentar" class="btn" style="margin-top:0;">[ REINICIAR_SYS ]</button>
+            </div>
+            <p id="mensaje-guardado" style="color: var(--success); font-family: var(--font-code); font-size:16px; display: none; margin-top: 25px;">>> DATOS SINCRONIZADOS EXITOSAMENTE.</p>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================
+        // 🔴 PEGA AQUÍ TU URL DE GOOGLE APPS SCRIPT
+        // =========================================================
+        const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbwLPQARCfTq5aB6-eOAe14cfVgEBuvHpaUz_8S-dJJXM2Nikd8moXyrve1v8e34upVl4A/exec";
+
+        // BANCO DE PREGUNTAS
+        const preguntas = [
+            { sub: "CULTURA 5S - SEIRI", titulo: "Caso: Materiales Acumulados", texto: "Llegas a tu turno y cerca de la extrusora hay repuestos dañados y herramientas sin uso. ¿Cuál es tu acción inmediata?", opciones: ["Esconder todo en un cajón para la auditoría.", "Identificar elementos, poner 'Tarjeta Roja' y mover a cuarentena.", "Botar todo a la basura industrial.", "Limpiar los repuestos para que brillen."], correcta: 1, pista: "Seiri requiere separar lo necesario de lo innecesario usando Tarjetas Rojas antes de actuar." },
+            { sub: "CULTURA 5S - SEITON", titulo: "Caso: Pérdida de Tiempo", texto: "Pierdes 15 minutos buscando una llave mixta porque siempre está en un lugar distinto. ¿Qué solución aplicas?", opciones: ["Comprar tres llaves adicionales.", "Crear un tablero de sombras (Shadow Board) para un lugar fijo.", "Guardarla bajo llave en oficina.", "Regañar al turno anterior."], correcta: 1, pista: "Los tableros de sombras (Shadow Boards) eliminan el tiempo de búsqueda visualmente." },
+            { sub: "MA PASO 1 - LIMPIEZA", titulo: "Caso: Limpieza como Inspección", texto: "Limpiando el tanque notas que falta un perno y hay fuga de agua. No tienes herramientas. ¿Qué haces?", opciones: ["Secar el agua y terminar rápido.", "Poner cinta adhesiva.", "Colocar Etiqueta de Anormalidad detallando el hallazgo.", "Detener toda la planta de emergencia."], correcta: 2, pista: "Limpiar es inspeccionar. Si no puedes corregir algo, evidéncialo con una etiqueta." },
+            { sub: "SEGURIDAD INDUSTRIAL", titulo: "Caso: Intervención (LOTO)", texto: "Un atasco bloquea la mezcladora. Necesitas meter las manos para liberarlo. ¿Cuál es el procedimiento?", opciones: ["Avisarle a tu compañero que vigile.", "Presionar el Paro de Emergencia.", "Bajar breaker principal y aplicar Candado Personal (LOTO).", "Usar un palo con la máquina encendida."], correcta: 2, pista: "¡CRÍTICO! Los paros de emergencia pueden fallar. Solo el bloqueo LOTO físico garantiza tu vida." },
+            { sub: "MA PASO 2", titulo: "Jerarquía de Contramedidas", texto: "Una tolva derrama polvo y debes barrer cada 2 horas. ¿Cuál es la solución definitiva (Nivel 1)?", opciones: ["Colocar una bandeja grande (Contener).", "Diseñar una cubierta acrílica (Proteger).", "Modificar sellos de la tolva para detener el derrame (Eliminar fuente).", "Barrer cada hora."], correcta: 2, pista: "El estándar MA busca ELIMINAR la fuente de contaminación de raíz, no limpiar más veces." },
+            { sub: "MA PASO 2", titulo: "Zonas de Difícil Acceso", texto: "Revisar el aceite toma 20 minutos por culpa de una guarda atornillada. ¿Qué contramedida aplicas?", opciones: ["Revisar solo una vez al mes.", "Instalar una mirilla transparente de acrílico para inspección visual directa.", "Quitar la guarda permanentemente.", "Entrenar para atornillar más rápido."], correcta: 1, pista: "La inspección visual (mirillas) transforma una tarea de 20 minutos en una de 5 segundos." },
+            { sub: "ANÁLISIS RAÍZ", titulo: "Herramienta 5W1H", texto: "El supervisor pide un análisis 5W1H sobre un derrame de aceite. ¿Para qué sirve esto?", opciones: ["Para sancionar al operador de turno.", "Para documentar el problema objetivamente antes de sacar conclusiones.", "Para medir los litros exactos.", "Para pedir suministros."], correcta: 1, pista: "Antes de preguntar 'por qué' (Causa Raíz), debes describir 'qué' pasó exactamente (5W1H)." },
+            { sub: "MA PASO 1", titulo: "Estándares Provisionales", texto: "La máquina quedó impecable tras la Limpieza Inicial. ¿Qué se crea para mantenerla así?", opciones: ["Horas extras autorizadas.", "Un Estándar Provisional de Limpieza (Qué, Dónde, Cómo, Quién, Cuándo).", "Un manual ISO nuevo.", "Un reporte gerencial."], correcta: 1, pista: "Sin estandarización, la mejora se pierde. El estándar define las reglas de mantenimiento." },
+            { sub: "CULTURA 5S - SHITSUKE", titulo: "Disciplina a Largo Plazo", texto: "A los 4 meses de la campaña 5S, vuelve el desorden. ¿Qué pilar falló?", opciones: ["Falló Shitsuke (Disciplina): Faltaron auditorías y hábito diario.", "Falló Seiso (Limpiar).", "Faltó el Paso 1 de MA.", "Faltaron basureros."], correcta: 0, pista: "Las 5S no son un evento de un día, son una cultura que exige disciplina y auditorías constantes." },
+            { sub: "MA PASO 2", titulo: "Indicadores de Éxito", texto: "Si antes limpiabas en 100 minutos, tras implementar las contramedidas, ¿cuál es la meta de tiempo?", opciones: ["100 minutos con menos cansancio.", "90 minutos (10% ahorro).", "Menos de 20 minutos (reducción > 80%).", "Cero minutos."], correcta: 2, pista: "El objetivo corporativo de Paso 2 es drástico: reducir el tiempo de limpieza en más de un 80%." }
+        ];
+
+        let estado = { nombre: '', correo: '', telefono: '', indice: 0, puntaje: 0, intento: 1, respondido: false, seleccion: null };
+        let talkTimeout;
+
+        // --- SISTEMA DEL NÚCLEO IA ---
+        function setAvatar(estadoIA, mensaje) {
+            const core = document.getElementById('ai-core');
+            const textDisplay = document.getElementById('avatar-text');
+            const rMid = document.getElementById('r-mid');
+            const rOut = document.getElementById('r-out');
+            const cOrb = document.getElementById('c-orb');
+            const bubble = document.querySelector('.hud-bubble');
+            
+            // Efecto máquina de escribir
+            textDisplay.innerHTML = '';
+            let i = 0;
+            function typeWriter() {
+                if (i < mensaje.length) {
+                    textDisplay.innerHTML += mensaje.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 15); // Velocidad de tipeo
+                }
+            }
+            typeWriter();
+            
+            // Animación de "Procesando" (Pulsación)
+            core.classList.add('talking');
+            clearTimeout(talkTimeout);
+            talkTimeout = setTimeout(() => { core.classList.remove('talking'); }, mensaje.length * 30 + 500);
+
+            // Cambiar colores según estado
+            let color;
+            if(estadoIA === "success") color = "var(--success)";
+            else if(estadoIA === "error") color = "var(--error)";
+            else color = "var(--cyan)";
+
+            rMid.style.borderTopColor = color; rMid.style.borderBottomColor = color;
+            rOut.style.borderColor = color;
+            cOrb.style.background = `radial-gradient(circle, #FFF 0%, ${color} 40%, transparent 80%)`;
+            cOrb.style.boxShadow = `0 0 30px ${color}`;
+            bubble.style.borderLeftColor = color;
+            bubble.style.color = color;
+        }
+
+        function iniciarEvaluacion() {
+            estado.nombre = document.getElementById('reg-nombre').value.trim();
+            estado.correo = document.getElementById('reg-correo').value.trim();
+            estado.telefono = document.getElementById('reg-telefono').value.trim();
+
+            if(!estado.nombre || !estado.correo || !estado.telefono) {
+                document.getElementById('error-registro').style.display = 'block';
+                return;
+            }
+            document.getElementById('pantalla-registro').classList.add('hidden');
+            document.getElementById('pantalla-evaluacion').classList.remove('hidden');
+            document.getElementById('info-operador').innerText = `USER: ${estado.nombre.toUpperCase()} | TRY: ${estado.intento}`;
+            cargarPregunta();
+        }
+
+        function cargarPregunta() {
+            estado.respondido = false; estado.seleccion = null;
+            let p = preguntas[estado.indice];
+            
+            // Reset Animación de tarjeta
+            const tarjeta = document.getElementById('tarjeta-pregunta');
+            tarjeta.style.animation = 'none'; tarjeta.offsetHeight; tarjeta.style.animation = 'fadeIn 0.5s ease-out';
+
+            document.getElementById('info-pregunta').innerText = `SEC: ${estado.indice + 1}/10`;
+            document.getElementById('info-puntaje').innerText = estado.puntaje.toString().padStart(3, '0');
+            
+            document.getElementById('pregunta-sub').innerText = p.sub;
+            document.getElementById('pregunta-titulo').innerText = p.titulo;
+            document.getElementById('pregunta-texto').innerText = p.texto;
+            
+            let htmlOpciones = '';
+            p.opciones.forEach((opc, idx) => {
+                htmlOpciones += `<label class="opcion-label" id="lbl-opc-${idx}">
+                    <input type="radio" name="opciones" value="${idx}" onchange="seleccionarOpcion(${idx})"> ${opc}
+                </label>`;
+            });
+            document.getElementById('opciones-container').innerHTML = htmlOpciones;
+            
+            setAvatar("normal", ">> Analizando variables... Esperando input del operador para ejecutar el protocolo.");
+            
+            document.getElementById('btn-confirmar').classList.remove('hidden');
+            document.getElementById('btn-confirmar').disabled = true;
+            document.getElementById('btn-siguiente').classList.add('hidden');
+        }
+
+        function seleccionarOpcion(idx) {
+            if(estado.respondido) return;
+            estado.seleccion = idx;
+            document.getElementById('btn-confirmar').disabled = false;
+        }
+
+        function confirmarRespuesta() {
+            if(estado.seleccion === null) return;
+            estado.respondido = true;
+            document.getElementById('btn-confirmar').classList.add('hidden');
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.disabled = true);
+            
+            let p = preguntas[estado.indice];
+            let labelSeleccionado = document.getElementById(`lbl-opc-${estado.seleccion}`);
+            
+            if(estado.seleccion === p.correcta) {
+                estado.puntaje += 10;
+                document.getElementById('info-puntaje').innerText = estado.puntaje.toString().padStart(3, '0');
+                labelSeleccionado.classList.add('correcta');
+                setAvatar("success", ">> STATUS: CORRECTO. Procedimiento estandarizado validado. +10 PTS asignados.");
+            } else {
+                labelSeleccionado.classList.add('incorrecta');
+                document.getElementById(`lbl-opc-${p.correcta}`).classList.add('correcta'); 
+                setAvatar("error", `>> STATUS: ALERTA CRÍTICA. Procedimiento inseguro.<br>>> INFO_LOG: ${p.pista}`);
+            }
+            
+            document.getElementById('btn-siguiente').classList.remove('hidden');
+        }
+
+        function siguientePregunta() {
+            estado.indice++;
+            if(estado.indice < preguntas.length) cargarPregunta();
+            else mostrarResultados();
+        }
+
+        function mostrarResultados() {
+            document.getElementById('pantalla-evaluacion').classList.add('hidden');
+            document.getElementById('pantalla-resultados').classList.remove('hidden');
+            
+            document.getElementById('res-operador').innerText = estado.nombre.toUpperCase();
+            document.getElementById('res-intento').innerText = estado.intento;
+            
+            let scoreDiv = document.getElementById('res-score');
+            scoreDiv.innerText = estado.puntaje.toString().padStart(3, '0');
+            
+            let msgDiv = document.getElementById('res-mensaje');
+            let colorFinal;
+
+            if(estado.puntaje >= 80) {
+                colorFinal = "var(--success)";
+                msgDiv.style.color = colorFinal;
+                msgDiv.innerText = ">> PROTOCOLO COMPLETADO. CERTIFICACIÓN APROBADA.";
+            } else {
+                colorFinal = "var(--error)";
+                msgDiv.style.color = colorFinal;
+                msgDiv.innerText = ">> FALLO DE SISTEMA. CONOCIMIENTOS DE SEGURIDAD INSUFICIENTES. REPROBADO.";
+            }
+            
+            scoreDiv.style.color = colorFinal;
+            
+            // Pintar los anillos finales
+            document.getElementById('res-rout').style.borderColor = colorFinal;
+            document.getElementById('res-rmid').style.borderTopColor = colorFinal; document.getElementById('res-rmid').style.borderBottomColor = colorFinal;
+            document.getElementById('res-corb').style.background = `radial-gradient(circle, #FFF 0%, ${colorFinal} 40%, transparent 80%)`;
+            document.getElementById('res-corb').style.boxShadow = `0 0 40px ${colorFinal}`;
+            
+            document.getElementById('mensaje-guardado').style.display = 'none';
+            document.getElementById('btn-guardar').disabled = false;
+            document.getElementById('btn-guardar').innerText = "[ GUARDAR_DATOS ]";
+        }
+
+        function reintentar() {
+            estado.indice = 0; estado.puntaje = 0; estado.intento += 1;
+            document.getElementById('pantalla-resultados').classList.add('hidden');
+            document.getElementById('pantalla-evaluacion').classList.remove('hidden');
+            cargarPregunta();
+        }
+
+        function guardarDatosEnSheets() {
+            if(!URL_GOOGLE_SCRIPT.startsWith("http")) {
+                alert("[ERROR]: API URL FALTANTE EN CÓDIGO FUENTE.");
+                return;
+            }
+
+            document.getElementById('btn-guardar').disabled = true;
+            document.getElementById('btn-guardar').innerText = "[ TRANSMITIENDO... ]";
+
+            let fechaEcuador = new Date().toLocaleString("es-EC", { timeZone: "America/Guayaquil" });
+            let datos = {
+                "Nombre": estado.nombre, "Correo": estado.correo, "Telefono": estado.telefono,
+                "Intento": estado.intento, "Puntaje": estado.puntaje, "Fecha": fechaEcuador
+            };
+
+            fetch(URL_GOOGLE_SCRIPT, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(datos)
+            }).then(() => {
+                document.getElementById('mensaje-guardado').style.display = "block";
+                document.getElementById('btn-guardar').innerText = "[ DATOS_GUARDADOS ]";
+            }).catch(error => {
+                alert("[ERROR DE RED]: IMPOSIBLE ESTABLECER CONEXIÓN.");
+                document.getElementById('btn-guardar').disabled = false;
+                document.getElementById('btn-guardar').innerText = "[ REINTENTAR_TRANSMISIÓN ]";
+            });
+        }
+    </script>
+</body>
+</html>

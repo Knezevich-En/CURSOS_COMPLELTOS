@@ -1,0 +1,11 @@
+summary{
+    background-color: #f0f0f0;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+p{
+    margin: 10px;
+    text-align: justify;
+    background-color: #f0f0f0;
+}

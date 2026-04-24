@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de contacto</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+    <form action="">
+        <h1>Formulario de contacto
+        </h1>
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email">
+        
+        <label for="">Tipos de usuarios:</label>
+        <select name="referente" id="referente">
+            <option value="Usuario 1">Arturo</option>
+            <option value="Usuario 2">Fernando</option>
+            <option value="Usuario 3">Kevin</option>
+        </select>
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje"></textarea>
+        <input class="form-terms" type="checkbox" id="terminos" name="terminos">
+        <label for="terminos">Acepto los <a href="./terms.html"> terminos y condiciones </a> </label>
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>

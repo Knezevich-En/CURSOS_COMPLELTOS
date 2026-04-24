@@ -1,0 +1,21 @@
+body{
+    margin: 0;
+}
+.box1 {
+    background-color: lightblue;
+    width: 200px;
+    height: 200px;
+    margin: 10px;
+}
+.box2 {
+    background-color: lightblue;
+    width: 200px;
+    height: 200px;
+    margin: 20px;
+}
+.box3 {
+    background-color: lightblue;
+    width: 200px;
+    height: 200px;
+    margin: 10px;
+}

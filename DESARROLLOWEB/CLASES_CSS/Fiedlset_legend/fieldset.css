@@ -1,0 +1,29 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: cadetblue;
+}
+
+.form-input{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px;
+    background-color: rgb(24, 99, 101);
+    margin: 10px 0;
+    border: none;
+    border-left: 2px solid black;
+    border-top: 2px solid black;
+    color: yellowgreen;
+}
+
+.formulario{
+    width: 500px;
+    margin: auto;
+    padding: 20px;
+    background-color: rgb(7, 18, 19);
+    margin-top: 50px;
+    border-radius: 8px;
+    box-shadow: 0px 0px 10px black;
+    color: white;
+}
+

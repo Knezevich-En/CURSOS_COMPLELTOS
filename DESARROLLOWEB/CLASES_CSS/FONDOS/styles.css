@@ -1,0 +1,22 @@
+body {
+    background-color: aquamarine;
+    margin: 0;
+}
+.box {
+    width: 100%;
+    height: 150px;
+    
+    background-color: rgba(66, 147, 218, 0.3);
+    background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrCpCFOFJVK4Q-CktQr9MJUC2QReHjP0KrqGUL0Zvs4yfIisASJKPsBVEwuTLI-EvB5nNTqGo-Y1fRk-4MFCNOfuye8vDARlAU9Au55Gw&s=10');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+}
+
+.opaca {
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 0, 0, 0.5);
+}

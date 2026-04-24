@@ -1,0 +1,11 @@
+span {
+    color: red;
+}
+li {color: gray;}
+
+.ingrediente-faltante {
+    color: violet;
+}
+#ingrediente-secreto {
+    color: blue;
+}

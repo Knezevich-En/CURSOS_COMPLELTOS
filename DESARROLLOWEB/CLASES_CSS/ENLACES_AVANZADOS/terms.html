@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Términos y Condiciones</title>
+    
+    <!-- Todos los estilos colocados aquí mismo ("ahí mismo") -->
+    <style>
+        /* Agregamos esto para que al presionar el link, el navegador baje suavemente (Animación) */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f7f6; /* Color de fondo suave */
+            color: #333;
+        }
+
+        /* Contenedor principal tipo 'hoja de papel' */
+        .container {
+            max-width: 800px;
+            margin: 0 auto; /* Centrar en la pantalla */
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px; /* Bordes redondeados */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Sombrita elegante */
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #2980b9;
+            border-bottom: 2px solid #eee; /* Línea separadora debajo del título */
+            padding-bottom: 10px;
+            margin-top: 50px; /* Separación extra arriba para no amontonarse al hacer scroll */
+        }
+
+        /* Estilo para la lista de temas al inicio */
+        .indice-temas {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 5px solid #2980b9; /* Borde izquierdo de color para resaltar */
+            margin-bottom: 50px;
+        }
+
+        .indice-temas h3 {
+            margin-top: 0;
+            color: #34495e;
+        }
+
+        .indice-temas ul {
+            list-style-type: none; /* Quitamos los puntos de la lista */
+            padding: 0;
+        }
+
+        .indice-temas li {
+            margin-bottom: 15px;
+        }
+
+        /* Estilos de los enlaces o anclas (<a>) */
+        .indice-temas a {
+            text-decoration: none;
+            color: #2980b9;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+
+        .indice-temas a:hover {
+            color: #1abc9c;
+            text-decoration: underline;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        /* Botón para regresar al formulario */
+        .btn-volver {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .btn-volver:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Link para regresar de forma fácil a tu formulario principal -->
+        <a href="index.html" class="btn-volver">← Regresar al Formulario</a>
+
+        <h1>Términos y Condiciones de Uso</h1>
+
+        <!-- ÍNDICE O LISTA DE TEMAS CON ENLACES (href="#mi-id") -->
+        <div class="indice-temas">
+            <h3>Temas a tratar:</h3>
+            <ul>
+                <li><a href="#introduccion">1. Introducción al servicio</a></li>
+                <li><a href="#uso-y-responsabilidades">2. Uso y responsabilidades del usuario</a></li>
+                <li><a href="#privacidad-datos">3. Privacidad y protección de datos</a></li>
+                <li><a href="#modificaciones">4. Modificaciones a los términos</a></li>
+            </ul>
+        </div>
+
+        <!-- SECCIONES DE CONTENIDO CON IDs (id="mi-id") -->
+        
+        <section id="introduccion">
+            <h2>1. Introducción al servicio</h2>
+            <p>Bienvenido. Al accesar y usar este sitio web y nuestro formulario de contacto, aceptas cumplir de manera total y obligatoria con los términos descritos en este documento.</p>
+            <p>Por favor, tómate unos minutos para leer cómo funciona nuestra plataforma antes de enviar tus datos en el formulario.</p>
+        </section>
+
+        <section id="uso-y-responsabilidades">
+            <h2>2. Uso y responsabilidades del usuario</h2>
+            <p>Los "Tipos de usuarios" (Arturo, Fernando o Kevin) deben asegurarse de enviar información verídica y verificable.</p>
+            <p>Está total y estrictamente prohibido el uso de nuestro formulario de contacto para el envío de SPAM, material ofensivo o intento de manipulación del sistema.</p>
+        </section>
+
+        <section id="privacidad-datos">
+            <h2>3. Privacidad y protección de datos</h2>
+            <p>Nos tomamos tu privacidad muy en serio. Toda la información personal, incluyendo tu <strong>Nombre</strong> y <strong>Email</strong> proporcionados en el formulario anterior, será encriptada y protegida.</p>
+            <p>Nunca compartiremos o venderemos tus datos de contacto a empresas externas.</p>
+        </section>
+
+        <section id="modificaciones">
+            <h2>4. Modificaciones a los términos</h2>
+            <p>Nos reservamos el derecho a realizar cambios o actualizaciones sobre este documento de Términos y Condiciones en el futuro.</p>
+            <p>Cualquier cambio te será notificado al Email que dejaste en nuestro formulario de contacto si resulta ser una modificación importante.</p>
+        </section>
+
+    </div>
+
+</body>
+</html>

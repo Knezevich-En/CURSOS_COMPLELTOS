@@ -1,0 +1,22 @@
+.formulario {
+    background-color: burlywood;
+    padding: 30px;
+}
+
+
+.formulario_input {
+    width: 90%;
+    padding: 5px;
+    background-color: aliceblue;
+    color: cadetblue;
+    margin: 5px;    
+
+}
+
+
+.formulario_submit {
+    background-color: springgreen;
+    letter-spacing: 5px;
+    width: 50%;
+    
+}
